@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar Event Management & Notification System</title>
+    <!-- FontAwesome & Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-calendar-check logo-icon"></i>
+                <h2>EventFlow<span>.js</span></h2>
+            </div>
+
+            <button class="btn-create-event" id="openModalBtn">
+                <i class="fas fa-plus"></i> Add New Event
+            </button>
+
+            <div class="filter-section">
+                <h3><i class="fas fa-filter"></i> Event Categories</h3>
+                <ul class="category-list">
+                    <li class="cat-item active" data-cat="all">
+                        <span class="dot all-dot"></span> All Events
+                    </li>
+                    <li class="cat-item" data-cat="work">
+                        <span class="dot work-dot"></span> Work & Tech
+                    </li>
+                    <li class="cat-item" data-cat="academic">
+                        <span class="dot academic-dot"></span> Academic & Exam
+                    </li>
+                    <li class="cat-item" data-cat="personal">
+                        <span class="dot personal-dot"></span> Personal & Reminders
+                    </li>
+                </ul>
+            </div>
+
+            <div class="reminder-card">
+                <i class="fas fa-bell bell-icon"></i>
+                <h4>Smart Reminder System</h4>
+                <p>Automated browser notifications trigger 15 minutes before scheduled events.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header Controls -->
+            <header class="top-header">
+                <div class="calendar-controls">
+                    <button id="prevMonth" class="icon-btn"><i class="fas fa-chevron-left"></i></button>
+                    <h2 id="currentMonthYear">September 2026</h2>
+                    <button id="nextMonth" class="icon-btn"><i class="fas fa-chevron-right"></i></button>
+                    <button id="todayBtn" class="btn-secondary">Today</button>
+                </div>
+
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search events...">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Calendar Grid -->
+            <div class="calendar-grid">
+                <div class="weekdays">
+                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                </div>
+                <div class="days-container" id="daysContainer">
+                    <!-- Days dynamically generated via script.js -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Event Creation Modal -->
+    <div class="modal-overlay" id="eventModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle">Create Scheduled Event</h3>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <form id="eventForm">
+                <div class="form-group">
+                    <label for="eventTitle">Event Title</label>
+                    <input type="text" id="eventTitle" required placeholder="e.g. AI Model Review Meeting">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">Date</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Time</label>
+                        <input type="time" id="eventTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="eventCategory">Category</label>
+                    <select id="eventCategory">
+                        <option value="work">Work & Tech</option>
+                        <option value="academic">Academic & Exam</option>
+                        <option value="personal">Personal & Reminders</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eventNotes">Description / Notes</label>
+                    <textarea id="eventNotes" rows="3" placeholder="Add event details or meeting link..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelModalBtn">Cancel</button>
+                    <button type="submit" class="btn-submit">Save Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
