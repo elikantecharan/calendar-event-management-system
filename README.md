@@ -1,47 +1,60 @@
 # Calendar Event Management and Notification System
 
 [![JavaScript](https://img.shields.io/badge/javascript-ES6+-yellow.svg)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![React / Modern Web](https://img.shields.io/badge/web--app-calendar-blue.svg)](https://github.com/elikantecharan/calendar-event-management-system)
+[![HTML5](https://img.shields.io/badge/HTML5-CSS3-blue.svg)](https://github.com/elikantecharan/calendar-event-management-system)
 [![GitHub Pages](https://img.shields.io/badge/deployment-GitHub%20Pages-brightgreen.svg)](https://elikantecharan.github.io/calendar-event-management-system/)
 
-A calendar-based event scheduling web application featuring notification alerts, category filtering, persistent event tracking, and productivity management interfaces.
+A browser-based calendar and event scheduling web application (`EventFlow.js`) built with **HTML5, CSS3, and Vanilla JavaScript (ES6+)** using LocalStorage persistence.
 
 ---
 
-## 🌟 Key Features
-- **Dynamic Monthly Calendar Grid**: Fluid month-to-month navigation with automated current-day highlighting.
-- **Event Scheduling & Creation**: Intuitive modal form for setting event title, date, time, category, and notes.
-- **Category Filtering & Search**: Organize events by *Work & Tech*, *Academic & Exam*, and *Personal & Reminders*.
-- **Persistent Local Storage**: Data automatically persists across browser reloads via LocalStorage API.
-- **Automated Notifications**: Visual event chips and browser reminder prompts for scheduled events.
+## Implemented Features
+
+- **Dynamic Monthly Calendar Grid:** Navigate month-to-month (`Prev` / `Next`) or jump straight back to `Today`, with automated highlighting of the current day.
+- **Event Scheduling Modal:** Create events with title, date, time, category (`Work & Tech`, `Academic & Exam`, `Personal & Reminders`), and description/notes.
+- **Color-Coded Event Chips:** Scheduled events render directly on their calendar day cell styled by category.
+- **Persistent Local Storage:** Events are stored in browser `localStorage` (`calendar_events`) and automatically persist across reloads. Seeded with 3 sample events on first load.
 
 ---
 
-## 🛠️ Project Structure
-```
+## Planned Enhancements
+
+The UI layout already includes controls ready for future JavaScript wiring:
+- Live filtering by event category in the sidebar
+- Real-time search across scheduled events
+- Editing and deleting existing events
+- Automated browser notifications and toast reminders 15 minutes before events
+
+---
+
+## Project Structure
+
+```text
 calendar-event-management-system/
-├── index.html        # Main HTML application structure
-├── style.css         # Glassmorphism dark-mode responsive styles
-├── script.js        # Event CRUD operations & LocalStorage manager
-└── README.md         # Project documentation
+├── index.html   # Calendar layout, sidebar, modal form, and toast container
+├── style.css    # Responsive dark-mode styling
+├── script.js    # Calendar rendering, navigation, event creation, and LocalStorage persistence
+└── README.md    # Project documentation
 ```
 
 ---
 
-## 🚀 Live Demo & Installation
+## Live Demo & Running Locally
 
-- **Live Web App**: [https://elikantecharan.github.io/calendar-event-management-system/](https://elikantecharan.github.io/calendar-event-management-system/)
+- **Live Web App:** [https://elikantecharan.github.io/calendar-event-management-system/](https://elikantecharan.github.io/calendar-event-management-system/)
 
-1. **Clone the repository**:
+1. Clone the repository:
    ```bash
    git clone https://github.com/elikantecharan/calendar-event-management-system.git
+   cd calendar-event-management-system
    ```
-2. Open `index.html` in any web browser!
+2. Open `index.html` in any modern web browser (no dependencies or build step required).
 
 ---
 
-## 👤 Author
-**Elikante Charan**  
-- GitHub: [@elikantecharan](https://github.com/elikantecharan)  
-- Email: elikantecharan@gmail.com  
+## Author
+
+**Elikante Charan**
+- GitHub: [@elikantecharan](https://github.com/elikantecharan)
+- Email: [elikantecharan@gmail.com](mailto:elikantecharan@gmail.com)
 - Portfolio: [https://elikantecharan.github.io/portfolio/](https://elikantecharan.github.io/portfolio/)
