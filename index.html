@@ -44,7 +44,9 @@
             <div class="reminder-card">
                 <i class="fas fa-bell bell-icon"></i>
                 <h4>Smart Reminder System</h4>
-                <p>Automated browser notifications trigger 15 minutes before scheduled events.</p>
+                <p>In-app toast and optional browser notifications trigger up to 15 minutes before events.</p>
+                <button type="button" class="btn-enable-alerts" id="enableAlertsBtn">Enable Browser Alerts</button>
+                <div class="alert-status" id="alertStatus"></div>
             </div>
         </aside>
 
@@ -53,19 +55,21 @@
             <!-- Header Controls -->
             <header class="top-header">
                 <div class="calendar-controls">
-                    <button id="prevMonth" class="icon-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button id="prevMonth" class="icon-btn" aria-label="Previous month"><i class="fas fa-chevron-left"></i></button>
                     <h2 id="currentMonthYear">September 2026</h2>
-                    <button id="nextMonth" class="icon-btn"><i class="fas fa-chevron-right"></i></button>
+                    <button id="nextMonth" class="icon-btn" aria-label="Next month"><i class="fas fa-chevron-right"></i></button>
                     <button id="todayBtn" class="btn-secondary">Today</button>
                 </div>
 
                 <div class="header-actions">
                     <div class="search-box">
                         <i class="fas fa-search"></i>
-                        <input type="text" id="searchInput" placeholder="Search events...">
+                        <input type="text" id="searchInput" placeholder="Search events..." aria-label="Search events">
                     </div>
                 </div>
             </header>
+
+            <div class="search-status" id="searchStatus" aria-live="polite"></div>
 
             <!-- Calendar Grid -->
             <div class="calendar-grid">
@@ -79,12 +83,12 @@
         </main>
     </div>
 
-    <!-- Event Creation Modal -->
-    <div class="modal-overlay" id="eventModal">
+    <!-- Event Creation / Edit Modal -->
+    <div class="modal-overlay" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-card">
             <div class="modal-header">
                 <h3 id="modalTitle">Create Scheduled Event</h3>
-                <button class="close-btn" id="closeModalBtn">&times;</button>
+                <button class="close-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
             </div>
             <form id="eventForm">
                 <div class="form-group">
@@ -114,15 +118,18 @@
                     <textarea id="eventNotes" rows="3" placeholder="Add event details or meeting link..."></textarea>
                 </div>
                 <div class="modal-actions">
-                    <button type="button" class="btn-cancel" id="cancelModalBtn">Cancel</button>
-                    <button type="submit" class="btn-submit">Save Event</button>
+                    <button type="button" class="btn-danger" id="deleteEventBtn" hidden>Delete</button>
+                    <div class="modal-actions-right">
+                        <button type="button" class="btn-cancel" id="cancelModalBtn">Cancel</button>
+                        <button type="submit" class="btn-submit" id="saveEventBtn">Save Event</button>
+                    </div>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- Notification Toast Container -->
-    <div id="toastContainer" class="toast-container"></div>
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>
