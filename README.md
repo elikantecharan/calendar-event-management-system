@@ -6,6 +6,9 @@
 
 A browser-based calendar and event scheduling web application (`EventFlow.js`) built with **HTML5, CSS3, and Vanilla JavaScript (ES6+)** using LocalStorage persistence.
 
+
+![Calendar Event Management App Screenshot](docs/screenshot.png)
+
 ---
 
 ## Key Features
