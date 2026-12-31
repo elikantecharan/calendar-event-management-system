@@ -8,22 +8,14 @@ A browser-based calendar and event scheduling web application (`EventFlow.js`) b
 
 ---
 
-## Implemented Features
+## Key Features
 
-- **Dynamic Monthly Calendar Grid:** Navigate month-to-month (`Prev` / `Next`) or jump straight back to `Today`, with automated highlighting of the current day.
-- **Event Scheduling Modal:** Create events with title, date, time, category (`Work & Tech`, `Academic & Exam`, `Personal & Reminders`), and description/notes.
-- **Color-Coded Event Chips:** Scheduled events render directly on their calendar day cell styled by category.
-- **Persistent Local Storage:** Events are stored in browser `localStorage` (`calendar_events`) and automatically persist across reloads. Seeded with 3 sample events on first load.
-
----
-
-## Planned Enhancements
-
-The UI layout already includes controls ready for future JavaScript wiring:
-- Live filtering by event category in the sidebar
-- Real-time search across scheduled events
-- Editing and deleting existing events
-- Automated browser notifications and toast reminders 15 minutes before events
+- **Dynamic Monthly Calendar Grid:** Navigate month-to-month (`Prev` / `Next`) or jump back to `Today`, with automated highlighting of the current day.
+- **Full Event CRUD:** Click **Add New Event** (or any calendar day cell to pre-fill the date) to create events, and click any event chip to edit or delete it.
+- **Live Category Filtering & Search:** Combine sidebar category filters (*Work & Tech*, *Academic & Exam*, *Personal & Reminders*) with real-time search across titles, notes, and categories, showing live match counts.
+- **In-App Toasts & Browser Reminders:** Displays toast notifications for actions and upcoming events within 15 minutes, with optional browser `Notification` API permission handling.
+- **Persistent Local Storage:** Events persist in browser `localStorage` (`calendar_events`) with safe fallback handling and 3 starter events on first load.
+- **XSS-Safe Rendering:** Renders user-entered event text via `textContent` instead of `innerHTML`.
 
 ---
 
@@ -32,8 +24,8 @@ The UI layout already includes controls ready for future JavaScript wiring:
 ```text
 calendar-event-management-system/
 ├── index.html   # Calendar layout, sidebar, modal form, and toast container
-├── style.css    # Responsive dark-mode styling
-├── script.js    # Calendar rendering, navigation, event creation, and LocalStorage persistence
+├── style.css    # Responsive dark-mode styling and toast animations
+├── script.js    # CRUD, category/search filtering, reminders, and LocalStorage persistence
 └── README.md    # Project documentation
 ```
 
@@ -49,6 +41,13 @@ calendar-event-management-system/
    cd calendar-event-management-system
    ```
 2. Open `index.html` in any modern web browser (no dependencies or build step required).
+
+---
+
+## Planned Future Improvements
+
+- Export / import events as `.json` or `.ics` calendar files
+- Recurring event scheduling
 
 ---
 
